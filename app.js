@@ -9,23 +9,19 @@
 
 
 const contentPokemon = document.querySelector('.content-pokemon');
+const modalContent = document.querySelector('.modal-content');
 const modal = document.querySelector('.modal');
 const btn = document.querySelector('.btn');
+const closeModal = document.querySelector('.close-modal');
 
 const showDOM = (pokemon) => {
 
-    contentPokemon.innerHTML = " ";
-
-    // const imagen = document.createElement('img');
-    //       imagen.src = pokemon.sprites.other["official-artwork"].front_default;
-    //       imagen.alt = pokemon.name;
-    // const namePokemon = document.createElement('p');
-    //       namePokemon.textContent = pokemon.name
+    contentPokemon.innerHTML = "";
 
     contentPokemon.innerHTML = `
         <img src="${pokemon.sprites.other["official-artwork"].front_default}">
         <p>#${pokemon.id} ${pokemon.name}</p>
-
+        <button class="btn-info">Mas informacion</button>
     `;
 
     let abilities = pokemon.abilities.map(ability => {
@@ -38,14 +34,30 @@ const showDOM = (pokemon) => {
    })
 
 
-    modal.innerHTML = `
-        <h2>CARD</h2>
-        <p>Nombre: ${pokemon.name}</p>
-        <p>Habilidades: ${abilities.join(", ")}</p>
-        <p>Tipo: ${type.join(", ")}</p>
+    modalContent.innerHTML = `
+        <h2>Informacion</h2>
+        <p><strong>Nombre: </strong>${pokemon.name}</p>
+        <p><strong>Habilidades: </strong> ${abilities.join(", ")}</p>
+        <p><strong>Tipo: </strong> ${type.join(", ")}</p>
     `;
-    //   contentPokemon.append(imagen, namePokemon);
+
+    // const btnInfo = contentPokemon.querySelector('.btn-info');
+
+    //       btnInfo.addEventListener('click', () => {
+    //           modal.style.display = "flex";
+    //       })
+    
 };
+
+contentPokemon.addEventListener('click', (e) => {
+    if(e.target.classList.contains('btn-info')){
+        modal.style.display = "flex"
+    }
+});
+
+closeModal.addEventListener('click', (e) => {
+   modal.style.display = 'none'
+})
 
 const getPokemon = async (id) => {
 
