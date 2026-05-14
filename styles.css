@@ -1,0 +1,43 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.main {
+    width: 100vw;
+    height: 100vh;
+    background-color: darkcyan;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.content-pokemon{
+    width: 350px;
+    height: 420px;
+    background-color: cornflowerblue;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+img {
+    width: 100%;
+}
+
+.btn {
+    padding: .5rem 2.5rem;
+    border-radius: 5px;
+    
+}
+
+.modal {
+    background-color: cornflowerblue;
+    
+}
